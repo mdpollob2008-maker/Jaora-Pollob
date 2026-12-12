@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do You Love Me ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#a18cd1);
+  overflow: hidden;
+}
+
+/* Creator Name */
+.creator {
+  position: absolute;
+  top: 25px;
+  text-align: center;
+  color: white;
+  font-size: 15px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.creator span {
+  display: block;
+  font-size: 28px;
+  color: white;
+  text-shadow: 0 0 15px #ff0055;
+}
+
+/* Main Card */
+.card {
+  background: white;
+  width: 90%;
+  max-width: 390px;
+  padding: 35px 20px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 10px 40px #0003;
+  z-index: 2;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.emoji {
+  font-size: 85px;
+  animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-15px); }
+}
+
+h1 {
+  color: #ff4081;
+  font-size: 30px;
+}
+
+p {
+  color: #666;
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  padding: 14px 30px;
+  margin: 12px 6px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4081;
+  color: white;
+}
+
+#no {
+  background: #333;
+  color: white;
+}
+
+#result {
+  font-size: 23px;
+  font-weight: bold;
+  color: #ff4081;
+  margin-top: 20px;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 25px;
+  animation: float 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Your Name -->
+<div class="creator">
+  MADE WITH ❤️ BY
+  <span>POLLOB</span>
+</div>
+
+<!-- Main Website -->
+<div class="card">
+
+  <div class="emoji" id="emoji">🥺❤️</div>
+
+  <h1>Do You Love Me? 💗</h1>
+
+  <p id="question">
+    Please tell me honestly! 🥹
+  </p>
+
+  <button id="yes" onclick="yesClick()">
+    YES ❤️
+  </button>
+
+  <button id="no" onclick="noClick()">
+    NO 😜
+  </button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+// YES Button
+function yesClick() {
+
+  document.getElementById("emoji").innerHTML = "😍💖";
+
+  document.getElementById("question").innerHTML =
+  "Awww! That's so sweet! 🥰";
+
+  document.getElementById("result").innerHTML =
+  "LOVE YOU TOO! ❤️😘";
+
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+
+  for(let i=0; i<40; i++) {
+    setTimeout(createHeart, i*100);
+  }
+}
+
+// NO Button
+function noClick() {
+
+  const btn = document.getElementById("no");
+
+  btn.style.position = "fixed";
+
+  btn.style.left =
+  Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+
+  btn.style.top =
+  Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+}
+
+// Heart Animation
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = ["❤️","💖","💕","💗","💘","😍"][
+    Math.floor(Math.random()*6)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration =
+  (2+Math.random()*3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),5000);
+}
+
+// Automatic Animation
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
